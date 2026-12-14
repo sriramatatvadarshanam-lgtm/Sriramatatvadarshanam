@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>శ్రీరామ తత్వ దర్శనం - రామ్తా ఆధ్యాత్మిక విజ్ఞానం</title>
+  <style>
+    :root { --primary: #1a237e; --gold: #d4af37; --bg: #f8f9fa; --card: #ffffff; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 0; color: #333; }
+    header { background: linear-gradient(135deg, #0d133d, #1a237e); color: #fff; text-align: center; padding: 20px 15px; border-bottom: 3px solid var(--gold); }
+    header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
+    header p { margin: 5px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .container { max-width: 480px; margin: 20px auto; padding: 0 15px; }
+    .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 3px solid var(--gold); }
+    input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 1rem; }
+    button { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #0d133d; }
+    .btn-gold { background: var(--gold); color: #000; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .hidden { display: none; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+    .badge-paid { background: #e8f5e9; color: #2e7d32; }
+    .badge-free { background: #fff3e0; color: #ef6c00; }
+    .content-item { border-bottom: 1px solid #eee; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; }
+    .content-item:last-child { border-bottom: none; }
+    .lock-msg { text-align: center; background: #fff8e1; padding: 15px; border-radius: 8px; border: 1px dashed var(--gold); }
+    .loader { text-align: center; color: var(--primary); font-weight: bold; display: none; margin: 10px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>శ్రీరామ తత్వ దర్శనం</h1>
+  <p>నిగూఢ రామ్తా ఆధ్యాత్మిక విజ్ఞాన నిధి</p>
+</header>
+
+<div class="container">
+  <div id="loader" class="loader">దయచేసి వేచి ఉండండి...</div>
+
+  <!-- 1. లాగిన్ & రిజిస్ట్రేషన్ స్క్రీన్ -->
+  <div id="authSection" class="card">
+    <h3 id="authTitle" style="margin-top:0; color:var(--primary);">సాధకుల లాగిన్</h3>
+    <input type="text" id="regName" class="hidden" placeholder="మీ పూర్తి పేరు">
+    <input type="email" id="email" placeholder="ఈమెయిల్ ఐడి (Email)">
+    <input type="password" id="password" placeholder="పాస్‌వర్డ్ (Password)">
+    <button onclick="handleAuth()" id="authBtn">లాగిన్ అవ్వండి</button>
+    <button class="btn-outline" onclick="toggleAuthMode()" id="toggleBtn">కొత్త సాధకులా? రిజిస్టర్ అవ్వండి</button>
+  </div>
+
+  <!-- 2. సభ్యుల డాష్‌బోర్డ్ (Dashboard) -->
+  <div id="dashboardSection" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="margin:0;" id="userNameDisplay">నమస్కారం!</h3>
+          <small id="subStatusDisplay" style="color:#666;"></small>
+        </div>
+        <button onclick="logout()" style="width:auto; padding:6px 12px; font-size:0.8rem; background:#c62828;">లాగ్ అవుట్</button>
+      </div>
+      <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+      <!-- జూమ్ బటన్ -->
+      <a href="https://zoom.us/j/92619834622?pwd=rQqi1ZJBaupJaeVtivJUSYP8bxm5MI.1" target="_blank" style="text-decoration:none;">
+        <button class="btn-gold">🎥 ఉదయం 5:00 జూమ్ సత్సంగంలో చేరండి</button>
+      </a>
+    </div>
+
+    <!-- 3. సబ్‌స్క్రిప్షన్ పేమెంట్ బాక్స్ (సబ్‌స్క్రిప్షన్ లేని వారికి మాత్రమే) -->
+    <div id="paymentSection" class="card hidden">
+      <h3 style="margin-top:0; color:#b71c1c;">🔒 నిగూఢ విజ్ఞానం లాక్ చేయబడింది</h3>
+      <p style="font-size:0.9rem;">రామ్తా రహస్య బోధనలు, C&E ధ్యాన ఆడియోలు మరియు అనువాద గ్రంథాలను పొందడానికి నెలవారీ సభ్యత్వం (<strong>₹299 / నెల</strong>) తీసుకోండి.</p>
+      <div class="lock-msg">
+        <p style="margin:0 0 5px;"><strong>UPI ID:</strong> <span style="color:var(--primary); font-size:1.1rem;">8121706763@ybl</span></p>
+        <small>PhonePe / GPay / Paytm ద్వారా ₹299 చెల్లించి, క్రింద 12 అంకెల UTR / Transaction ID నమోదు చేయండి:</small>
+      </div>
+      <input type="text" id="utrInput" placeholder="12 అంకెల UTR నంబర్ రాయండి">
+      <button onclick="submitUTR()">పేమెంట్ వివరాలు సబ్మిట్ చేయండి</button>
+    </div>
+
+    <!-- 4. కంటెంట్ లైబ్రరీ -->
+    <div class="card">
+      <h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
+      <div id="contentList">లోడ్ అవుతోంది...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ⚠️ ఇక్కడ మీరు కాపీ చేసుకున్న Google Apps Script Web App URL ను పేస్ట్ చేయండి
+  const SCRIPT_URL = https://script.google.com/macros/s/AKfycbzFEUfqPwV9Bc44w-KhbZB_Nb0M-9QlclSqXy4v5W3TeRvZM-5HNQDe6Q7SKBrp2TPa/exec
+  
+  let isRegisterMode = false;
+  let currentUser = JSON.parse(localStorage.getItem("srtd_user")) || null;
+
+  window.onload = () => {
+    if (currentUser) showDashboard();
+  };
+
+  function toggleAuthMode() {
+    isRegisterMode = !isRegisterMode;
+    document.getElementById("regName").classList.toggle("hidden", !isRegisterMode);
+    document.getElementById("authTitle").innerText = isRegisterMode ? "కొత్త సాధకుల రిజిస్ట్రేషన్" : "సాధకుల లాగిన్";
+    document.getElementById("authBtn").innerText = isRegisterMode ? "రిజిస్టర్ అవ్వండి" : "లాగిన్ అవ్వండి";
+    document.getElementById("toggleBtn").innerText = isRegisterMode ? "ఇప్పటికే అకౌంట్ ఉందా? లాగిన్ అవ్వండి" : "కొత్త సాధకులా? రిజిస్టర్ అవ్వండి";
+  }
+
+  async function handleAuth() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const name = document.getElementById("regName").value.trim();
+
+    if (!email || !password || (isRegisterMode && !name)) {
+      alert("దయచేసి అన్ని వివరాలు నమోదు చేయండి.");
+      return;
+    }
+
+    showLoader(true);
+    const payload = isRegisterMode 
+      ? { action: "register", email, name, password }
+      : { action: "login", email, password };
+
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+      const data = await res.json();
+      showLoader(false);
+
+      if (data.status === "success") {
+        if (isRegisterMode) {
+          alert(data.message + " ఇప్పుడు లాగిన్ అవ్వండి.");
+          toggleAuthMode();
+        } else {
+          currentUser = { email, name: data.name, subStatus: data.subStatus, expiryDate: data.expiryDate };
+          localStorage.setItem("srtd_user", JSON.stringify(currentUser));
+          showDashboard();
+        }
+      } else {
+        alert(data.message);
+      }
+    } catch (e) {
+      showLoader(false);
+      alert("సర్వర్ కనెక్షన్ సమస్య. దయచేసి మళ్ళీ ప్రయత్నించండి.");
+    }
+  }
+
+  async function showDashboard() {
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("dashboardSection").classList.remove("hidden");
+    document.getElementById("userNameDisplay").innerText = "నమస్కారం, " + currentUser.name;
+
+    const isApproved = currentUser.subStatus === "Approved";
+    document.getElementById("subStatusDisplay").innerText = isApproved 
+      ? "✅ సభ్యత్వం యాక్టివ్ (గడువు: " + currentUser.expiryDate + ")" 
+      : "⏳ స్థితి: " + currentUser.subStatus;
+
+    document.getElementById("paymentSection").classList.toggle("hidden", isApproved);
+    loadContent(isApproved);
+  }
+
+  async function submitUTR() {
+    const utr = document.getElementById("utrInput").value.trim();
+    if (!utr) { alert("దయచేసి UTR నంబర్ నమోదు చేయండి."); return; }
+
+    showLoader(true);
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "submitPayment", email: currentUser.email, utr })
+    });
+    const data = await res.json();
+    showLoader(false);
+    alert(data.message);
+    currentUser.subStatus = "Verification Pending";
+    localStorage.setItem("srtd_user", JSON.stringify(currentUser));
+    showDashboard();
+  }
+
+  async function loadContent(isApproved) {
+    const listDiv = document.getElementById("contentList");
+    try {
+      const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "getContent" }) });
+      const data = await res.json();
+      listDiv.innerHTML = "";
+
+      if (!data.content || data.content.length === 0) {
+        listDiv.innerHTML = "<p>త్వరలో ఆధ్యాత్మిక తరగతులు జోడించబడతాయి.</p>";
+        return;
+      }
+
+      data.content.forEach(item => {
+        const canAccess = item.access === "Free" || isApproved;
+        const div = document.createElement("div");
+        div.className = "content-item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.title}</strong><br>
+            <small style="color:#666;">${item.category} • ${item.type}</small>
+          </div>
+          <div>
+            ${canAccess 
+              ? <a href="${item.link}" target="_blank"><button style="width:auto; padding:6px 14px; font-size:0.85rem;">తెరవండి ▶️</button></a> 
+              : <span class="badge badge-free">🔒 సభ్యులకు మాత్రమే</span>
+            }
+          </div>
+        `;
+        listDiv.appendChild(div);
+      });
+    } catch (e) {
+      listDiv.innerHTML = "కంటెంట్ లోడ్ చేయడంలో సమస్య ఏర్పడింది.";
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("srtd_user");
+    location.reload();
+  }
+
+  function showLoader(show) {
+    document.getElementById("loader").style.display = show ? "block" : "none";
+  }
+</script>
+</body>
+</html>
