@@ -395,7 +395,7 @@ function showDailyAffirmation() {
   const enEl = document.getElementById('englishAffirmation');
   const teEl = document.getElementById('teluguAffirmation');
   
-  if (enEl) enEl.innerText = "${affirmation.en}";
+  if (enEl) enEl.innerText = '"' + affirmation.en + '"';
   if (teEl) teEl.innerText = affirmation.te;
 }
 
