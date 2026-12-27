@@ -68,16 +68,22 @@
     <!-- 3. సబ్‌స్క్రిప్షన్ పేమెంట్ బాక్స్ (సబ్‌స్క్రిప్షన్ లేని వారికి మాత్రమే) -->
     <div id="paymentSection" class="card hidden">
       <h3 style="margin-top:0; color:#b71c1c;">🔒 నిగూఢ విజ్ఞానం లాక్ చేయబడింది</h3>
-      <p style="font-size:0.9rem;">రామ్తా రహస్య బోధనలు, C&E ధ్యాన ఆడియోలు మరియు అనువాద గ్రంథాల కోసం నెలవారీ చందా (₹299 / 30 రోజులు) చెల్లించండి.</p>
+      <p style="font-size:0.9rem;">రామ్తా రహస్య బోధనలు, C&E ధ్యాన ఆడియోలు మరియు అనువాద గ్రంథాల కోసం నెలవారీ చందా (₹1000 / 30 రోజులు) చెల్లించండి.</p>
       <div class="lock-msg">
         <p style="margin:0 0 5px;"><strong>UPI ID:</strong> <span style="color:var(--primary); font-size:1.1rem;">8121706763@ybl</span></p>
-        <small>PhonePe / GPay ద్వారా ₹299 చెల్లించి, క్రింద 12 అంకెల UTR నంబర్ నమోదు చేయండి:</small>
+        <small>PhonePe / GPay ద్వారా ₹1000 చెల్లించి, క్రింద 12 అంకెల UTR నంబర్ నమోదు చేయండి:</small>
       </div>
       <input type="text" id="utrInput" placeholder="12 అంకెల UPI Transaction / UTR నంబర్">
       <button type="button" onclick="submitPayment()">పేమెంట్ వివరాలు పంపండి</button>
     </div>
 
     <!-- 4. ఆడియోలు & PDFల జాబితా -->
+    <!-- రోజువారీ అఫర్మేషన్ కార్డ్ -->
+<div class="card" style="text-align: center; border-top: 4px solid #d4af37; background: #fffdf5; padding: 18px; border-radius: 12px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+  <div id="todayDate" style="color: #1a237e; font-weight: bold; font-size: 16px; margin-bottom: 10px; border-bottom: 1px dashed #e0c97a; padding-bottom: 8px;"></div>
+  <p id="englishAffirmation" style="font-style: italic; color: #333; font-weight: bold; margin: 10px 0 8px 0; font-size: 15px; line-height: 1.4;"></p>
+  <p id="teluguAffirmation" style="color: #b8860b; font-weight: bold; font-size: 16px; margin: 0; line-height: 1.5;"></p>
+</div>
     <div class="card">
       <h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
       <div id="contentList">లోడ్ అవుతోంది...</div>
@@ -246,6 +252,155 @@
     localStorage.removeItem("srirama_user");
     location.reload();
   }
+  const dailyAffirmations = {
+  1: {
+    en: "I am Christ consciousness realized.",
+    te: "నేను మానవత్వాన్ని ప్రక్షాళన గావించి దైవంగా నూతన శకానికి నాంది పలుకుతున్నాను."
+  },
+  2: {
+    en: "I am filled with vital energy.",
+    te: "నేను స్వయంభూ శక్తితో విరాజిల్లుతున్నాను."
+  },
+  3: {
+    en: "I am my Deeper mind.",
+    te: "నేను అంతర్ముఖత్వంలో అనంతదూరాలను అందుకున్నాను."
+  },
+  4: {
+    en: "I am the mind of God.",
+    te: "నేను దివ్య మేధస్సును కలిగి ఉన్నాను."
+  },
+  5: {
+    en: "The father and I are one.",
+    te: "దేహ మాధ్యమంలో ప్రతిక్షణం జీవించే ఉన్న తండ్రి స్వరూపాన్ని సాక్షాత్తు నేనే."
+  },
+  6: {
+    en: "I am the power of God. I am God.",
+    te: "నేను స్వయంభూ శక్తి స్వరూపాన్ని సర్వశక్తివంతుడను."
+  },
+  7: {
+    en: "I am the all-wise knowing intelligence.",
+    te: "శూన్యము నేనే, స్వయంభు నేనే, వర్తమానము నేనే."
+  },
+  8: {
+    en: "I am awakened.",
+    te: "నేను ప్రతిక్షణం భగవంతుడిగా అవతరిస్తున్నాను."
+  },
+  9: {
+    en: "I am enlightened.",
+    te: "నేను దివ్యజ్ఞాన ప్రకాశాన్ని పొంది ఉన్నాను."
+  },
+  10: {
+    en: "My consciousness is expanded.",
+    te: "నా చైతన్యము అనంతంగా విస్తారంగా విస్తరించి ఉన్నది."
+  },
+  11: {
+    en: "I am unlimited mind.",
+    te: "నేను అపరిమితమైన మేధస్సుని కలిగి ఉన్నాను."
+  },
+  12: {
+    en: "My brain is open.",
+    te: "బ్రహ్మ జ్ఞాన విద్యలో మస్తిష్కం స్వర్ణకమలంలా వికసిస్తుంది."
+  },
+  13: {
+    en: "I am one with all life.",
+    te: "సర్వస్వంలో జీవితంగా ఉన్న పరమాత్ముడిని నేనే."
+  },
+  14: {
+    en: "I am joy.",
+    te: "నేను ఆనంద స్వరూపాన్ని."
+  },
+  15: {
+    en: "I am love.",
+    te: "సాక్షాత్తు దైవాన్ని అయినా నేను ప్రేమ స్వరూపాన్ని."
+  },
+  16: {
+    en: "I see the God in all people in all things.",
+    te: "ప్రతి వ్యక్తిలోనూ, ప్రతి వస్తువులోనూ నేను భగవంతుడిని దర్శిస్తున్నాను."
+  },
+  17: {
+    en: "I love unconditionally myself and others.",
+    te: "అవ్యాజమైన ప్రేమతో నన్ను నేను, సర్వమును ప్రేమిస్తున్నాను."
+  },
+  18: {
+    en: "I am worthy.",
+    te: "నా నిజ తత్వాన్ని ఈ క్షణంలో అందుకోవడంలో నేను నిష్ణాతుడను."
+  },
+  19: {
+    en: "I am understanding.",
+    te: "మానవత్వపు మత్తును అధిగమిస్తూ, నా స్వయంలోని దివ్యత్వాన్ని అర్థం చేసుకుంటున్నాను."
+  },
+  20: {
+    en: "I am righteous.",
+    te: "నేను సాక్షాత్తు ధర్మానికి ప్రతీకను."
+  },
+  21: {
+    en: "My greater mind appeared.",
+    te: "ధర్మాన్ని ఆచరిస్తున్న నేను దివ్య మేధస్సును దర్శించుకున్నాను."
+  },
+  22: {
+    en: "I am immortal.",
+    te: "నేను అమరత్వ స్వరూపాన్ని."
+  },
+  23: {
+    en: "I do unto others as I would have them do unto me.",
+    te: "సర్వులు నాతో ఎలా ప్రవర్తించాలి అని నేను కోరుకుంటున్నానో, నేను కూడా ఇతరులతో అలాగే ప్రవర్తిస్తాను."
+  },
+  24: {
+    en: "I am everything a master is.",
+    te: "గురుతత్త్వం ఏదైతే ఉందో అది నేనుగా ఉన్నది."
+  },
+  25: {
+    en: "I am complete freedom.",
+    te: "నేను సంపూర్ణ స్వేచ్ఛను."
+  },
+  26: {
+    en: "I am my own power.",
+    te: "నా స్వయం సర్వశక్తివంతమైనది."
+  },
+  27: {
+    en: "I take responsibility for my life.",
+    te: "నా జీవితానికి నేను సంపూర్ణ బాధ్యత స్వీకరిస్తున్నాను."
+  },
+  28: {
+    en: "I am impeccable.",
+    te: "నేను నిష్కళంక స్వరూపాన్ని."
+  },
+  29: {
+    en: "I am moral.",
+    te: "నేను నైతిక స్వరూపాన్ని."
+  },
+  30: {
+    en: "I am fearless.",
+    te: "నేను నిర్భయ స్వరూపాన్ని."
+  },
+  31: {
+    en: "I am humble.",
+    te: "నా నిజతత్త్వం వినయ స్వరూపం."
+  }
+};
+
+function showDailyAffirmation() {
+  const today = new Date();
+  const day = today.getDate(); // ఈ రోజు తేదీ (1 నుండి 31 వరకు)
+  
+  // తెలుగులో తేదీ, వారం చూపించడానికి
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const dateEl = document.getElementById('todayDate');
+  if (dateEl) {
+    dateEl.innerText = today.toLocaleDateString('te-IN', options);
+  }
+
+  // ఆ రోజు అఫర్మేషన్ తీసుకోవడం
+  const affirmation = dailyAffirmations[day] || dailyAffirmations[1];
+  const enEl = document.getElementById('englishAffirmation');
+  const teEl = document.getElementById('teluguAffirmation');
+  
+  if (enEl) enEl.innerText = "${affirmation.en}";
+  if (teEl) teEl.innerText = affirmation.te;
+}
+
+// యాప్ ఓపెన్ అవ్వగానే ఆటోమేటిక్‌గా లోడ్ అవ్వడానికి
+window.addEventListener('DOMContentLoaded', showDailyAffirmation);
 </script>
 
 </body>
