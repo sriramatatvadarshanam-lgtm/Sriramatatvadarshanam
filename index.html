@@ -1,419 +1,338 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>శ్రీరామ తత్వ దర్శనం - రామ్తా ఆధ్యాత్మిక విజ్ఞానం</title>
-  <link rel="manifest" href="manifest.json">
-  <style>
-    :root { --primary: #1a237e; --gold: #d4af37; --bg: #f8f9fa; --card: #ffffff; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 0; color: #333; }
-    header { background: linear-gradient(135deg, #0d133d, #1a237e); color: #fff; text-align: center; padding: 20px 15px; border-bottom: 3px solid var(--gold); }
-    header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
-    header p { margin: 5px 0 0; font-size: 0.85rem; opacity: 0.9; }
-    .container { max-width: 480px; margin: 20px auto; padding: 0 15px; }
-    .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 3px solid var(--gold); }
-    input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 1rem; }
-    button { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
-    button:hover { background: #0d133d; }
-    .btn-gold { background: var(--gold); color: #000; }
-    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-    .hidden { display: none !important; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
-    .badge-paid { background: #e8f5e9; color: #2e7d32; }
-    .badge-free { background: #fff3e0; color: #ef6c00; }
-    .content-item { border-bottom: 1px solid #eee; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; }
-    .content-item:last-child { border-bottom: none; }
-    .lock-msg { text-align: center; background: #fff8e1; padding: 15px; border-radius: 8px; border: 1px dashed var(--gold); }
-    .loader { text-align: center; color: var(--primary); font-weight: bold; display: none; margin: 10px 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>శ్రీరామ తత్వ దర్శనం - రామ్తా ఆధ్యాత్మిక విజ్ఞానం</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root { --primary: #1a237e; --gold: #d4af37; --bg: #f8f9fa; --card: #ffffff; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 0; color: #333; }
+header { background: linear-gradient(135deg, #0d133d, #1a237e); color: #fff; text-align: center; padding: 20px 15px; border-bottom: 3px solid var(--gold); }
+header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
+header p { margin: 5px 0 0; font-size: 0.85rem; opacity: 0.9; }
+.container { max-width: 480px; margin: 20px auto; padding: 0 15px; }
+.card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; border-top: 3px solid var(--gold); }
+input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 1rem; }
+button { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+button:hover { background: #0d133d; }
+.btn-gold { background: var(--gold); color: #000; }
+.btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+.hidden { display: none !important; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+.badge-paid { background: #e8f5e9; color: #2e7d32; }
+.badge-free { background: #fff3e0; color: #ef6c00; }
+.content-item { border-bottom: 1px solid #eee; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; }
+.content-item:last-child { border-bottom: none; }
+.lock-msg { text-align: center; background: #fff8e1; padding: 15px; border-radius: 8px; border: 1px dashed var(--gold); }
+.loader { text-align: center; color: var(--primary); font-weight: bold; display: none; margin: 10px 0; }
+</style>
 </head>
 <body>
 
 <header>
-  <h1>శ్రీరామ తత్వ దర్శనం</h1>
-  <p>నిగూఢ రామ్తా ఆధ్యాత్మిక విజ్ఞాన నిధి</p>
+<h1>శ్రీరామ తత్వ దర్శనం</h1>
+<p>నిగూఢ రామ్తా ఆధ్యాత్మిక విజ్ఞాన నిధి</p>
 </header>
 
 <div class="container">
-  <div id="loader" class="loader">దయచేసి వేచి ఉండండి...</div>
+<div id="loader" class="loader">దయచేసి వేచి ఉండండి...</div>
 
-  <!-- 1. లాగిన్ & రిజిస్ట్రేషన్ స్క్రీన్ -->
-  <div id="authSection" class="card">
-    <h3 id="authTitle" style="margin-top:0; color:var(--primary);">సాధకుల లాగిన్</h3>
-    <input type="text" id="regName" class="hidden" placeholder="మీ పూర్తి పేరు">
-    <input type="text" id="email" placeholder="ఫోన్ నంబర్ లేదా ఈమెయిల్">
-    <input type="password" id="password" placeholder="పాస్‌వర్డ్ (Password)">
-    <button type="button" onclick="handleAuth()" id="authBtn">లాగిన్ అవ్వండి</button>
-    <button type="button" class="btn-outline" onclick="toggleAuthMode()" id="toggleBtn">కొత్త సాధకులా? రిజిస్టర్ అవ్వండి</button>
-  </div>
-
-  <!-- 2. సభ్యుల డాష్‌బోర్డ్ (Dashboard) -->
-  <div id="dashboardSection" class="hidden">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h3 style="margin:0;" id="userNameDisplay">నమస్కారం!</h3>
-          <small id="subStatusDisplay" style="color:#666;"></small>
-        </div>
-        <button type="button" onclick="logout()" style="width:auto; padding:6px 12px; font-size:0.8rem; background:#d32f2f;">లాగ్ అవుట్</button>
-      </div>
-      <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
-      <!-- జూమ్ బటన్ -->
-      <a href="https://zoom.us/j/92619834622?pwd=rQqi1ZJBaupJaeVtivJUSYP8bxm5MI.1" target="_blank" style="text-decoration:none;">
-        <button type="button" class="btn-gold">🧘 ఉదయం 5:00 జూమ్ సత్సంగంలో చేరండి</button>
-      </a>
-    </div>
-
-    <!-- 3. సబ్‌స్క్రిప్షన్ పేమెంట్ బాక్స్ (సబ్‌స్క్రిప్షన్ లేని వారికి మాత్రమే) -->
-    <div id="paymentSection" class="card hidden">
-      <h3 style="margin-top:0; color:#b71c1c;">🔒 నిగూఢ విజ్ఞానం లాక్ చేయబడింది</h3>
-      <p style="font-size:0.9rem;">రామ్తా రహస్య బోధనలు, C&E ధ్యాన ఆడియోలు మరియు అనువాద గ్రంథాల కోసం నెలవారీ చందా (₹1000 / 30 రోజులు) చెల్లించండి.</p>
-      <div class="lock-msg">
-        <p style="margin:0 0 5px;"><strong>UPI ID:</strong> <span style="color:var(--primary); font-size:1.1rem;">8121706763@ybl</span></p>
-        <small>PhonePe / GPay ద్వారా ₹1000 చెల్లించి, క్రింద 12 అంకెల UTR నంబర్ నమోదు చేయండి:</small>
-      </div>
-      <input type="text" id="utrInput" placeholder="12 అంకెల UPI Transaction / UTR నంబర్">
-      <button type="button" onclick="submitPayment()">పేమెంట్ వివరాలు పంపండి</button>
-    </div>
-
-    <!-- 4. ఆడియోలు & PDFల జాబితా -->
-    <!-- రోజువారీ అఫర్మేషన్ కార్డ్ -->
-<div class="card" style="text-align: center; border-top: 4px solid #d4af37; background: #fffdf5; padding: 18px; border-radius: 12px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-  <div id="todayDate" style="color: #1a237e; font-weight: bold; font-size: 16px; margin-bottom: 10px; border-bottom: 1px dashed #e0c97a; padding-bottom: 8px;"></div>
-  <p id="englishAffirmation" style="font-style: italic; color: #333; font-weight: bold; margin: 10px 0 8px 0; font-size: 15px; line-height: 1.4;"></p>
-  <p id="teluguAffirmation" style="color: #b8860b; font-weight: bold; font-size: 16px; margin: 0; line-height: 1.5;"></p>
+<!-- 1. లాగిన్ & రిజిస్ట్రేషన్ స్క్రీన్ -->
+<div id="authSection" class="card">
+<h3 id="authTitle" style="margin-top:0; color:var(--primary);">సాధకుల లాగిన్</h3>
+<input type="text" id="regName" class="hidden" placeholder="మీ పూర్తి పేరు">
+<input type="text" id="email" placeholder="ఫోన్ నంబర్ లేదా ఈమెయిల్">
+<input type="password" id="password" placeholder="పాస్‌వర్డ్ (Password)">
+<button type="button" onclick="handleAuth()" id="authBtn">లాగిన్ అవ్వండి</button>
+<button type="button" class="btn-outline" onclick="toggleAuthMode()" id="toggleBtn">కొత్త సాధకులా? రిజిస్టర్ అవ్వండి</button>
 </div>
-    <div class="card">
-      <h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
-     <h3 style="color:#1a237e; margin-top:15px;">📚 పుస్తకాలు (PDF)</h3>
+
+<!-- 2. సభ్యుల డాష్‌బోర్డ్ (Dashboard) -->
+<div id="dashboardSection" class="hidden">
+<div class="card">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<div>
+<h3 style="margin:0;" id="userNameDisplay">నమస్కారం!</h3>
+<small id="subStatusDisplay" style="color:#666;"></small>
+</div>
+<button type="button" onclick="logout()" style="width:auto; padding:6px 12px; font-size:0.8rem; background:#d32f2f;">లాగ్ అవుట్</button>
+</div>
+<hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+<!-- జూమ్ బటన్ -->
+<a href="https://zoom.us/j/92619834622?pwd=rQqi1ZJBaupJaeVtivJUSYP8bxm5MI.1" target="_blank" style="text-decoration:none;">
+<button type="button" class="btn-gold">🧘 ఉదయం 5:00 జూమ్ సత్సంగంలో చేరండి</button>
+</a>
+</div>
+
+<!-- 3. సబ్‌స్క్రిప్షన్ పేమెంట్ బాక్స్ -->
+<div id="paymentSection" class="card hidden">
+<h3 style="margin-top:0; color:#b71c1c;">🔒 నిగూఢ విజ్ఞానం లాక్ చేయబడింది</h3>
+<p style="font-size:0.9rem;">రామ్తా రహస్య బోధనలు, C&E ధ్యాన ఆడియోలు మరియు అనువాద గ్రంథాల కోసం నెలవారీ చందా (₹1000 / 30 రోజులు) చెల్లించండి.</p>
+<div class="lock-msg">
+<p style="margin:0 0 5px;"><strong>UPI ID:</strong> <span style="color:var(--primary); font-size:1.1rem;">8121706763@ybl</span></p>
+<small>PhonePe / GPay ద్వారా ₹1000 చెల్లించి, క్రింద 12 అంకెల UTR నంబర్ నమోదు చేయండి:</small>
+</div>
+<input type="text" id="utrInput" placeholder="12 అంకెల UPI Transaction / UTR నంబర్">
+<button type="button" onclick="submitPayment()">పేమెంట్ వివరాలు పంపండి</button>
+</div>
+
+<!-- రోజువారీ అఫర్మేషన్ కార్డ్ -->
+<div class="card" style="text-align: center; border-top: 4px solid #d4af37; background: #fffdf5; padding: 18px; border-radius: 12px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+<div id="todayDate" style="color: #1a237e; font-weight: bold; font-size: 16px; margin-bottom: 10px; border-bottom: 1px dashed #e0c97a; padding-bottom: 8px;"></div>
+<p id="englishAffirmation" style="font-style: italic; color: #333; font-weight: bold; margin: 10px 0 8px 0; font-size: 15px; line-height: 1.4;"></p>
+<p id="teluguAffirmation" style="color: #b8860b; font-weight: bold; font-size: 16px; margin: 0; line-height: 1.5;"></p>
+</div>
+
+<!-- 4. ఆడియోలు, పుస్తకాలు & వీడియోల జాబితా -->
+<div class="card">
+<h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
+
+<h3 style="color:#1a237e; margin-top:15px;">📚 పుస్తకాలు (PDF)</h3>
 <div id="booksList">లోడ్ అవుతోంది...</div>
 
 <h3 style="color:#1a237e; margin-top:20px;">🎥 వీడియోలు (YouTube)</h3>
 <div id="videosList">లోడ్ అవుతోంది...</div>
-    </div>
-  </div>
+</div>
+</div>
 </div>
 
 <script>
-  // ⚠️ ఇక్కడ మీ Google Apps Script Web App URL ను పేస్ట్ చేయండి
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFEUfqPwV9Bc44w-KhbZB_Nb0M-9QlclSqXy4v5W3TeRvZM-5HNQDe6Q7SKBrp2TPa/exec";
+// ⚠️ మీ Google Apps Script Web App URL
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFEUfqPwV9Bc44w-KhbZB_Nb0M-9QlclSqXy4v5W3TeRvZM-5HNQDe6Q7SKBrp2TPa/exec";
 
-  let isRegisterMode = false;
-  let currentUser = null;
+let isRegisterMode = false;
+let currentUser = null;
 
-  window.onload = function() {
-    const saved = localStorage.getItem("srirama_user");
-    if (saved) {
-      currentUser = JSON.parse(saved);
-      refreshDashboard();
-    }
+window.onload = function() {
+  showDailyAffirmation();
+  const saved = localStorage.getItem("srirama_user");
+  if (saved) {
+    currentUser = JSON.parse(saved);
+    refreshDashboard();
+  }
+};
+
+function toggleAuthMode() {
+  isRegisterMode = !isRegisterMode;
+  const regNameEl = document.getElementById("regName");
+  const authTitleEl = document.getElementById("authTitle");
+  const authBtnEl = document.getElementById("authBtn");
+  const toggleBtnEl = document.getElementById("toggleBtn");
+
+  if (isRegisterMode) {
+    regNameEl.classList.remove("hidden");
+    authTitleEl.innerText = "కొత్త సాధకుల రిజిస్ట్రేషన్";
+    authBtnEl.innerText = "రిజిస్టర్ అవ్వండి";
+    toggleBtnEl.innerText = "ఇప్పటికే అకౌంట్ ఉందా? లాగిన్ అవ్వండి";
+  } else {
+    regNameEl.classList.add("hidden");
+    authTitleEl.innerText = "సాధకుల లాగిన్";
+    authBtnEl.innerText = "లాగిన్ అవ్వండి";
+    toggleBtnEl.innerText = "కొత్త సాధకులా? రిజిస్టర్ అవ్వండి";
+  }
+}
+
+function showLoader(show) {
+  document.getElementById("loader").style.display = show ? "block" : "none";
+}
+
+async function handleAuth() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const name = document.getElementById("regName").value.trim();
+
+  if (!email || !password || (isRegisterMode && !name)) {
+    alert("దయచేసి అన్ని వివరాలు నమోదు చేయండి.");
+    return;
+  }
+
+  showLoader(true);
+  const payload = {
+    action: isRegisterMode ? "register" : "login",
+    email: email,
+    password: password,
+    name: name
   };
 
-  function toggleAuthMode() {
-    isRegisterMode = !isRegisterMode;
-    const regNameEl = document.getElementById("regName");
-    const authTitleEl = document.getElementById("authTitle");
-    const authBtnEl = document.getElementById("authBtn");
-    const toggleBtnEl = document.getElementById("toggleBtn");
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    showLoader(false);
 
-    if (isRegisterMode) {
-      regNameEl.classList.remove("hidden");
-      authTitleEl.innerText = "కొత్త సాధకుల రిజిస్ట్రేషన్";
-      authBtnEl.innerText = "రిజిస్టర్ అవ్వండి";
-      toggleBtnEl.innerText = "ఇప్పటికే అకౌంట్ ఉందా? లాగిన్ అవ్వండి";
-    } else {
-      regNameEl.classList.add("hidden");
-      authTitleEl.innerText = "సాధకుల లాగిన్";
-      authBtnEl.innerText = "లాగిన్ అవ్వండి";
-      toggleBtnEl.innerText = "కొత్త సాధకులా? రిజిస్టర్ అవ్వండి";
-    }
-  }
-
-  function showLoader(show) {
-    document.getElementById("loader").style.display = show ? "block" : "none";
-  }
-
-  async function handleAuth() {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
-    const name = document.getElementById("regName").value.trim();
-
-    if (!email || !password || (isRegisterMode && !name)) {
-      alert("దయచేసి అన్ని వివరాలు నమోదు చేయండి.");
-      return;
-    }
-
-    showLoader(true);
-    const payload = {
-      action: isRegisterMode ? "register" : "login",
-      email: email,
-      password: password,
-      name: name
-    };
-
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      showLoader(false);
-
-      if (data.status === "success") {
-        if (isRegisterMode) {
-          alert("రిజిస్ట్రేషన్ పూర్తయింది! ఇప్పుడు లాగిన్ అవ్వండి.");
-          toggleAuthMode();
-        } else {
-          currentUser = { email: email, password: password, name: data.name };
-          localStorage.setItem("srirama_user", JSON.stringify(currentUser));
-          renderDashboard(data);
-        }
+    if (data.status === "success") {
+      if (isRegisterMode) {
+        alert("రిజిస్ట్రేషన్ పూర్తయింది! ఇప్పుడు లాగిన్ అవ్వండి.");
+        toggleAuthMode();
       } else {
-        alert(data.message);
-      }
-    } catch (err) {
-      showLoader(false);
-      alert("సర్వర్ కనెక్షన్ సమస్య. దయచేసి ఇంటర్నెట్ మరియు Apps Script URL సరిచూసుకోండి.");
-    }
-  }
-
-  async function refreshDashboard() {
-    showLoader(true);
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "login", email: currentUser.email, password: currentUser.password })
-      });
-      const data = await res.json();
-      showLoader(false);
-      if (data.status === "success") {
+        currentUser = { email: email, password: password, name: data.name };
+        localStorage.setItem("srirama_user", JSON.stringify(currentUser));
         renderDashboard(data);
-      } else {
-        logout();
       }
-    } catch (e) {
-      showLoader(false);
-    }
-  }
-
-  function renderDashboard(data) {
-    document.getElementById("authSection").classList.add("hidden");
-    document.getElementById("dashboardSection").classList.remove("hidden");
-    document.getElementById("userNameDisplay").innerText = "నమస్కారం, " + data.name + "!";
-
-    if (data.isSubscribed) {
-      document.getElementById("subStatusDisplay").innerHTML = "<span style='color:green; font-weight:bold;'>● యాక్టివ్ సబ్‌స్క్రిప్షన్ (చివరి తేదీ: " + data.expiry + ")</span>";
-      document.getElementById("paymentSection").classList.add("hidden");
     } else {
-      document.getElementById("subStatusDisplay").innerHTML = "<span style='color:red;'>● సబ్‌స్క్రిప్షన్ యాక్టివ్‌గా లేదు (" + data.subStatus + ")</span>";
-      document.getElementById("paymentSection").classList.remove("hidden");
-    }
-
-   const booksDiv = document.getElementById("booksList");
-        const videosDiv = document.getElementById("videosList");
-        booksDiv.innerHTML = "";
-        videosDiv.innerHTML = "";
-
-        if (!data.content || data.content.length === 0) {
-          booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం కంటెంట్ ఏదీ జోడించబడలేదు.</p>";
-          videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
-          return;
-        }
-
-        data.content.forEach(item => {
-          const div = document.createElement("div");
-          div.className = "content-item";
-          const badge = item.access === "Paid" ? "<span class='badge badge-paid'>మెంబర్స్</span>" : "<span class='badge badge-free'>ఉచితం</span>";
-          const btn = item.locked
-            ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ కంటెంట్‌ను అన్‌లాక్ చేయండి.')\">లాక్ చేయబడింది 🔒</button>"
-            : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
-
-          div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div>" + btn;
-
-          const itemType = (item.type || "").toLowerCase().trim();
-          if (itemType === "pdf") {
-            booksDiv.appendChild(div);
-          } else if (itemType === "video" || itemType === "youtube") {
-            videosDiv.appendChild(div);
-          }
-        });
-
-  async function submitPayment() {
-    const utr = document.getElementById("utrInput").value.trim();
-    if (!utr || utr.length < 6) {
-      alert("దయచేసి సరైన UTR / Transaction నంబర్ నమోదు చేయండి.");
-      return;
-    }
-    showLoader(true);
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "submitUTR", email: currentUser.email, utr: utr })
-      });
-      const data = await res.json();
-      showLoader(false);
       alert(data.message);
-      refreshDashboard();
-    } catch (e) {
-      showLoader(false);
-      alert("సమస్య ఏర్పడింది. మళ్ళీ ప్రయత్నించండి.");
     }
+  } catch (err) {
+    showLoader(false);
+    alert("సర్వర్ కనెక్షన్ సమస్య. దయచేసి ఇంటర్నెట్ మరియు Apps Script URL సరిచూసుకోండి.");
+  }
+}
+
+async function refreshDashboard() {
+  showLoader(true);
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "login", email: currentUser.email, password: currentUser.password })
+    });
+    const data = await res.json();
+    showLoader(false);
+    if (data.status === "success") {
+      renderDashboard(data);
+    } else {
+      logout();
+    }
+  } catch (e) {
+    showLoader(false);
+  }
+}
+
+function renderDashboard(data) {
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("dashboardSection").classList.remove("hidden");
+  document.getElementById("userNameDisplay").innerText = "నమస్కారం, " + data.name + "!";
+
+  showDailyAffirmation();
+
+  if (data.isSubscribed) {
+    document.getElementById("subStatusDisplay").innerHTML = "<span style='color:green; font-weight:bold;'>● యాక్టివ్ సబ్‌స్క్రిప్షన్ (చివరి తేదీ: " + data.expiry + ")</span>";
+    document.getElementById("paymentSection").classList.add("hidden");
+  } else {
+    document.getElementById("subStatusDisplay").innerHTML = "<span style='color:red;'>● సబ్‌స్క్రిప్షన్ యాక్టివ్‌గా లేదు (" + data.subStatus + ")</span>";
+    document.getElementById("paymentSection").classList.remove("hidden");
   }
 
-  function logout() {
-    localStorage.removeItem("srirama_user");
-    location.reload();
+  const booksDiv = document.getElementById("booksList");
+  const videosDiv = document.getElementById("videosList");
+  booksDiv.innerHTML = "";
+  videosDiv.innerHTML = "";
+
+  if (!data.content || data.content.length === 0) {
+    booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
+    videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
+    return;
   }
-  const dailyAffirmations = {
-  1: {
-    en: "I am Christ consciousness realized.",
-    te: "నేను మానవత్వాన్ని ప్రక్షాళన గావించి దైవంగా నూతన శకానికి నాంది పలుకుతున్నాను."
-  },
-  2: {
-    en: "I am filled with vital energy.",
-    te: "నేను స్వయంభూ శక్తితో విరాజిల్లుతున్నాను."
-  },
-  3: {
-    en: "I am my Deeper mind.",
-    te: "నేను అంతర్ముఖత్వంలో అనంతదూరాలను అందుకున్నాను."
-  },
-  4: {
-    en: "I am the mind of God.",
-    te: "నేను దివ్య మేధస్సును కలిగి ఉన్నాను."
-  },
-  5: {
-    en: "The father and I are one.",
-    te: "దేహ మాధ్యమంలో ప్రతిక్షణం జీవించే ఉన్న తండ్రి స్వరూపాన్ని సాక్షాత్తు నేనే."
-  },
-  6: {
-    en: "I am the power of God. I am God.",
-    te: "నేను స్వయంభూ శక్తి స్వరూపాన్ని సర్వశక్తివంతుడను."
-  },
-  7: {
-    en: "I am the all-wise knowing intelligence.",
-    te: "శూన్యము నేనే, స్వయంభు నేనే, వర్తమానము నేనే."
-  },
-  8: {
-    en: "I am awakened.",
-    te: "నేను ప్రతిక్షణం భగవంతుడిగా అవతరిస్తున్నాను."
-  },
-  9: {
-    en: "I am enlightened.",
-    te: "నేను దివ్యజ్ఞాన ప్రకాశాన్ని పొంది ఉన్నాను."
-  },
-  10: {
-    en: "My consciousness is expanded.",
-    te: "నా చైతన్యము అనంతంగా విస్తారంగా విస్తరించి ఉన్నది."
-  },
-  11: {
-    en: "I am unlimited mind.",
-    te: "నేను అపరిమితమైన మేధస్సుని కలిగి ఉన్నాను."
-  },
-  12: {
-    en: "My brain is open.",
-    te: "బ్రహ్మ జ్ఞాన విద్యలో మస్తిష్కం స్వర్ణకమలంలా వికసిస్తుంది."
-  },
-  13: {
-    en: "I am one with all life.",
-    te: "సర్వస్వంలో జీవితంగా ఉన్న పరమాత్ముడిని నేనే."
-  },
-  14: {
-    en: "I am joy.",
-    te: "నేను ఆనంద స్వరూపాన్ని."
-  },
-  15: {
-    en: "I am love.",
-    te: "సాక్షాత్తు దైవాన్ని అయినా నేను ప్రేమ స్వరూపాన్ని."
-  },
-  16: {
-    en: "I see the God in all people in all things.",
-    te: "ప్రతి వ్యక్తిలోనూ, ప్రతి వస్తువులోనూ నేను భగవంతుడిని దర్శిస్తున్నాను."
-  },
-  17: {
-    en: "I love unconditionally myself and others.",
-    te: "అవ్యాజమైన ప్రేమతో నన్ను నేను, సర్వమును ప్రేమిస్తున్నాను."
-  },
-  18: {
-    en: "I am worthy.",
-    te: "నా నిజ తత్వాన్ని ఈ క్షణంలో అందుకోవడంలో నేను నిష్ణాతుడను."
-  },
-  19: {
-    en: "I am understanding.",
-    te: "మానవత్వపు మత్తును అధిగమిస్తూ, నా స్వయంలోని దివ్యత్వాన్ని అర్థం చేసుకుంటున్నాను."
-  },
-  20: {
-    en: "I am righteous.",
-    te: "నేను సాక్షాత్తు ధర్మానికి ప్రతీకను."
-  },
-  21: {
-    en: "My greater mind appeared.",
-    te: "ధర్మాన్ని ఆచరిస్తున్న నేను దివ్య మేధస్సును దర్శించుకున్నాను."
-  },
-  22: {
-    en: "I am immortal.",
-    te: "నేను అమరత్వ స్వరూపాన్ని."
-  },
-  23: {
-    en: "I do unto others as I would have them do unto me.",
-    te: "సర్వులు నాతో ఎలా ప్రవర్తించాలి అని నేను కోరుకుంటున్నానో, నేను కూడా ఇతరులతో అలాగే ప్రవర్తిస్తాను."
-  },
-  24: {
-    en: "I am everything a master is.",
-    te: "గురుతత్త్వం ఏదైతే ఉందో అది నేనుగా ఉన్నది."
-  },
-  25: {
-    en: "I am complete freedom.",
-    te: "నేను సంపూర్ణ స్వేచ్ఛను."
-  },
-  26: {
-    en: "I am my own power.",
-    te: "నా స్వయం సర్వశక్తివంతమైనది."
-  },
-  27: {
-    en: "I take responsibility for my life.",
-    te: "నా జీవితానికి నేను సంపూర్ణ బాధ్యత స్వీకరిస్తున్నాను."
-  },
-  28: {
-    en: "I am impeccable.",
-    te: "నేను నిష్కళంక స్వరూపాన్ని."
-  },
-  29: {
-    en: "I am moral.",
-    te: "నేను నైతిక స్వరూపాన్ని."
-  },
-  30: {
-    en: "I am fearless.",
-    te: "నేను నిర్భయ స్వరూపాన్ని."
-  },
-  31: {
-    en: "I am humble.",
-    te: "నా నిజతత్త్వం వినయ స్వరూపం."
+
+  let hasBooks = false;
+  let hasVideos = false;
+
+  data.content.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "content-item";
+    const badge = item.access === "Paid"
+      ? "<span class='badge badge-paid'>మెంబర్స్</span>"
+      : "<span class='badge badge-free'>ఉచితం</span>";
+    const btn = item.locked
+      ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ జ్ఞానాన్ని అన్‌లాక్ చేయండి.')\">లాక్ 🔒</button>"
+      : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
+
+    div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
+
+    const itemType = (item.type || "").toLowerCase().trim();
+    if (itemType === "pdf" || itemType === "book") {
+      booksDiv.appendChild(div);
+      hasBooks = true;
+    } else if (itemType === "video" || itemType === "youtube") {
+      videosDiv.appendChild(div);
+      hasVideos = true;
+    }
+  });
+
+  if (!hasBooks) booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
+  if (!hasVideos) videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
+}
+
+async function submitPayment() {
+  const utr = document.getElementById("utrInput").value.trim();
+  if (!utr || utr.length < 6) {
+    alert("దయచేసి సరైన UTR / Transaction నంబర్ నమోదు చేయండి.");
+    return;
   }
+  showLoader(true);
+  try {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ action: "submitUTR", email: currentUser.email, utr: utr })
+    });
+    const data = await res.json();
+    showLoader(false);
+    alert(data.message);
+    refreshDashboard();
+  } catch (e) {
+    showLoader(false);
+    alert("సమస్య ఏర్పడింది. మళ్ళీ ప్రయత్నించండి.");
+  }
+}
+
+function logout() {
+  localStorage.removeItem("srirama_user");
+  location.reload();
+}
+
+const dailyAffirmations = {
+  1: { en: "I am Christ consciousness realized.", te: "నేను మానవత్వాన్ని ప్రక్షాళన గావించి దైవంగా నూతన శకానికి నాంది పలుకుతున్నాను." },
+  2: { en: "I am filled with vital energy.", te: "నేను స్వయంభూ శక్తితో విరాజిల్లుతున్నాను." },
+  3: { en: "I am my Deeper mind.", te: "నేను అంతర్ముఖత్వంలో అనంతదూరాలను అందుకున్నాను." },
+  4: { en: "I am the mind of God.", te: "నేను దివ్య మేధస్సును కలిగి ఉన్నాను." },
+  5: { en: "The father and I are one.", te: "దేహ మాధ్యమంలో ప్రతిక్షణం జీవించే ఉన్న తండ్రి స్వరూపాన్ని సాక్షాత్తు నేనే." },
+  6: { en: "I am the power of God. I am God.", te: "నేను స్వయంభూ శక్తి స్వరూపాన్ని సర్వశక్తివంతుడను." },
+  7: { en: "I am the all-wise knowing intelligence.", te: "శూన్యము నేనే, స్వయంభు నేనే, వర్తమానము నేనే." },
+  8: { en: "I am awakened.", te: "నేను ప్రతిక్షణం భగవంతుడిగా అవతరిస్తున్నాను." },
+  9: { en: "I am enlightened.", te: "నేను దివ్యజ్ఞాన ప్రకాశాన్ని పొంది ఉన్నాను." },
+  10: { en: "My consciousness is expanded.", te: "నా చైతన్యము అనంతంగా విస్తారంగా విస్తరించి ఉన్నది." },
+  11: { en: "I am unlimited mind.", te: "నేను అపరిమితమైన మేధస్సుని కలిగి ఉన్నాను." },
+  12: { en: "My brain is open.", te: "బ్రహ్మ జ్ఞాన విద్యలో మస్తిష్కం స్వర్ణకమలంలా వికసిస్తుంది." },
+  13: { en: "I am one with all life.", te: "సర్వస్వంలో జీవితంగా ఉన్న పరమాత్ముడిని నేనే." },
+  14: { en: "I am joy.", te: "నేను ఆనంద స్వరూపాన్ని." },
+  15: { en: "I am love.", te: "సాక్షాత్తు దైవాన్ని అయినా నేను ప్రేమ స్వరూపాన్ని." },
+  16: { en: "I see the God in all people in all things.", te: "ప్రతి వ్యక్తిలోనూ, ప్రతి వస్తువులోనూ నేను భగవంతుడిని దర్శిస్తున్నాను." },
+  17: { en: "I love unconditionally myself and others.", te: "అవ్యాజమైన ప్రేమతో నన్ను నేను, సర్వమును ప్రేమిస్తున్నాను." },
+  18: { en: "I am worthy.", te: "నా నిజ తత్వాన్ని ఈ క్షణంలో అందుకోవడంలో నేను నిష్ణాతుడను." },
+  19: { en: "I am understanding.", te: "మానవత్వపు మత్తును అధిగమిస్తూ, నా స్వయంలోని దివ్యత్వాన్ని అర్థం చేసుకుంటున్నాను." },
+  20: { en: "I am righteous.", te: "నేను సాక్షాత్తు ధర్మానికి ప్రతీకను." },
+  21: { en: "My greater mind appeared.", te: "ధర్మాన్ని ఆచరిస్తున్న నేను దివ్య మేధస్సును దర్శించుకున్నాను." },
+  22: { en: "I am immortal.", te: "నేను అమరత్వ స్వరూపాన్ని." },
+  23: { en: "I do unto others as I would have them do unto me.", te: "సర్వులు నాతో ఎలా ప్రవర్తించాలి అని నేను కోరుకుంటున్నానో, నేను కూడా ఇతరులతో అలాగే ప్రవర్తిస్తాను." },
+  24: { en: "I am everything a master is.", te: "గురుతత్త్వం ఏదైతే ఉందో అది నేనుగా ఉన్నది." },
+  25: { en: "I am complete freedom.", te: "నేను సంపూర్ణ స్వేచ్ఛను." },
+  26: { en: "I am my own power.", te: "నా స్వయం సర్వశక్తివంతమైనది." },
+  27: { en: "I take responsibility for my life.", te: "నా జీవితానికి నేను సంపూర్ణ బాధ్యత స్వీకరిస్తున్నాను." },
+  28: { en: "I am impeccable.", te: "నేను నిష్కళంక స్వరూపాన్ని." },
+  29: { en: "I am moral.", te: "నేను నైతిక స్వరూపాన్ని." },
+  30: { en: "I am fearless.", te: "నేను నిర్భయ స్వరూపాన్ని." },
+  31: { en: "I am humble.", te: "నా నిజతత్త్వం వినయ స్వరూపం." }
 };
 
 function showDailyAffirmation() {
   const today = new Date();
-  const day = today.getDate(); // ఈ రోజు తేదీ (1 నుండి 31 వరకు)
-  
-  // తెలుగులో తేదీ, వారం చూపించడానికి
+  const day = today.getDate();
+
   const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
   const dateEl = document.getElementById('todayDate');
   if (dateEl) {
     dateEl.innerText = today.toLocaleDateString('te-IN', options);
   }
 
-  // ఆ రోజు అఫర్మేషన్ తీసుకోవడం
   const affirmation = dailyAffirmations[day] || dailyAffirmations[1];
   const enEl = document.getElementById('englishAffirmation');
   const teEl = document.getElementById('teluguAffirmation');
-  
+
   if (enEl) enEl.innerText = '"' + affirmation.en + '"';
   if (teEl) teEl.innerText = affirmation.te;
 }
-
-// యాప్ ఓపెన్ అవ్వగానే ఆటోమేటిక్‌గా లోడ్ అవ్వడానికి
-window.addEventListener('DOMContentLoaded', showDailyAffirmation);
 </script>
 
 </body>
