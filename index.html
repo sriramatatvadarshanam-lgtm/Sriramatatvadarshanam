@@ -86,7 +86,11 @@
 </div>
     <div class="card">
       <h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
-      <div id="contentList">లోడ్ అవుతోంది...</div>
+     <h3 style="color:#1a237e; margin-top:15px;">📚 పుస్తకాలు (PDF)</h3>
+<div id="booksList">లోడ్ అవుతోంది...</div>
+
+<h3 style="color:#1a237e; margin-top:20px;">🎥 వీడియోలు (YouTube)</h3>
+<div id="videosList">లోడ్ అవుతోంది...</div>
     </div>
   </div>
 </div>
@@ -206,25 +210,34 @@
       document.getElementById("paymentSection").classList.remove("hidden");
     }
 
-    const listDiv = document.getElementById("contentList");
-    listDiv.innerHTML = "";
-    if (!data.content || data.content.length === 0) {
-      listDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం కంటెంట్ ఏదీ జోడించబడలేదు.</p>";
-      return;
-    }
+   const booksDiv = document.getElementById("booksList");
+        const videosDiv = document.getElementById("videosList");
+        booksDiv.innerHTML = "";
+        videosDiv.innerHTML = "";
 
-    data.content.forEach(item => {
-      const div = document.createElement("div");
-      div.className = "content-item";
-      const badge = item.access === "Paid" ? "<span class='badge badge-paid'>మెంబర్స్</span>" : "<span class='badge badge-free'>ఉచితం</span>";
-      const btn = item.locked
-        ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ జ్ఞానాన్ని అన్‌లాక్ చేయండి.')\">🔒 లాక్</button>"
-        : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
+        if (!data.content || data.content.length === 0) {
+          booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం కంటెంట్ ఏదీ జోడించబడలేదు.</p>";
+          videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
+          return;
+        }
 
-      div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
-      listDiv.appendChild(div);
-    });
-  }
+        data.content.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "content-item";
+          const badge = item.access === "Paid" ? "<span class='badge badge-paid'>మెంబర్స్</span>" : "<span class='badge badge-free'>ఉచితం</span>";
+          const btn = item.locked
+            ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ కంటెంట్‌ను అన్‌లాక్ చేయండి.')\">లాక్ చేయబడింది 🔒</button>"
+            : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
+
+          div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div>" + btn;
+
+          const itemType = (item.type || "").toLowerCase().trim();
+          if (itemType === "pdf") {
+            booksDiv.appendChild(div);
+          } else if (itemType === "video" || itemType === "youtube") {
+            videosDiv.appendChild(div);
+          }
+        });
 
   async function submitPayment() {
     const utr = document.getElementById("utrInput").value.trim();
