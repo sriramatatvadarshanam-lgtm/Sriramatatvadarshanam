@@ -54,6 +54,11 @@ button:hover { background: #0d133d; }
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div>
 <h3 style="margin:0;" id="userNameDisplay">నమస్కారం!</h3>
+  <div style="margin: 6px 0;">
+  <span style="background: #fff3e0; color: #1a237e; border: 1px solid #d4af37; padding: 3px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold;">
+    🪪 సభ్యత్వ సంఖ్య: <span id="userMemberId"></span>
+  </span>
+</div>
 <small id="subStatusDisplay" style="color:#666;"></small>
 </div>
 <button type="button" onclick="logout()" style="width:auto; padding:6px 12px; font-size:0.8rem; background:#d32f2f;">లాగ్ అవుట్</button>
@@ -220,6 +225,9 @@ function renderDashboard(data) {
   document.getElementById("authSection").classList.add("hidden");
   document.getElementById("dashboardSection").classList.remove("hidden");
   document.getElementById("userNameDisplay").innerText = "నమస్కారం, " + data.name + "!";
+  if (document.getElementById("userMemberId") && data.memberId) {
+  document.getElementById("userMemberId").innerText = data.memberId;
+}
 
   showDailyAffirmation();
 
