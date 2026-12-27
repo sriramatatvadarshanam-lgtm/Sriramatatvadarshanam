@@ -104,14 +104,30 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFEUfqPwV9Bc44w-Khb
 let isRegisterMode = false;
 let currentUser = null;
 
-window.onload = function() {
-  showDailyAffirmation();
+window.addEventListener("DOMContentLoaded", function() {
+  // 1. ఓపెన్ అవ్వగానే వెంటనే అఫర్మేషన్ చూపించడానికి
+  if (typeof showDailyAffirmation === "function") {
+    showDailyAffirmation();
+  }
+
+  // 2. పాత పుస్తకాలు & వీడియోలను ఫోన్ క్యాష్ నుండి క్షణాల్లో లోడ్ చేయడానికి
+  const cachedBooks = localStorage.getItem("srirama_books_cache");
+  const cachedVideos = localStorage.getItem("srirama_videos_cache");
+  if (cachedBooks && document.getElementById("booksList")) {
+    document.getElementById("booksList").innerHTML = cachedBooks;
+  }
+ if (cachedVideos && document.getElementById("videosList")) {
+    document.getElementById("videosList").innerHTML = cachedVideos;
+  }   
+     
+
+  // 3. యూజర్ లాగిన్ అయి ఉంటే డ్యాష్‌బోర్డ్‌ను వెంటనే అప్‌డేట్ చేయడం
   const saved = localStorage.getItem("srirama_user");
   if (saved) {
     currentUser = JSON.parse(saved);
     refreshDashboard();
   }
-};
+});
 
 function toggleAuthMode() {
   isRegisterMode = !isRegisterMode;
