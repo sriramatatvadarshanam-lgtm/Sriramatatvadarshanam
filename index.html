@@ -292,7 +292,7 @@ data.content.forEach(item => {
 
   if (itemType === "pdf" || itemType === "book") {
     // 'నా జీవిత గ్రంథం' కేటగిరీ ఉన్న ఫైల్స్ అన్నీ ఒకే ఫోల్డర్‌లోకి వేయడానికి
-    if (cat === "నా జీవిత గ్రంథం") {
+    if (cat.includes("నా జీవిత")) {
       if (!bookGroups[cat]) bookGroups[cat] = [];
       bookGroups[cat].push(div);
     } else {
