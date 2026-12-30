@@ -93,11 +93,27 @@ button:hover { background: #0d133d; }
 <div class="card">
 <h3 style="margin-top:0; color:var(--primary);">📚 ఆధ్యాత్మిక విజ్ఞాన భాండాగారం</h3>
 
-<h3 style="color:#1a237e; margin-top:15px;">📚 పుస్తకాలు (PDF)</h3>
-<div id="booksList">లోడ్ అవుతోంది...</div>
+<!-- మెనూ బటన్లు (Tabs) -->
+<div style="display:flex; gap:8px; margin:15px 0;">
+  <button type="button" onclick="openTab('videoTab')" id="btnVideo" style="flex:1; padding:10px; font-size:0.9rem;">🎥 వీడియోస్</button>
+  <button type="button" onclick="openTab('musicTab')" id="btnMusic" style="flex:1; padding:10px; font-size:0.9rem; background:#e0e0e0; color:#333;">🎵 మ్యూజిక్</button>
+  <button type="button" onclick="openTab('pdfTab')" id="btnPdf" style="flex:1; padding:10px; font-size:0.9rem; background:#e0e0e0; color:#333;">📚 PDF లు</button>
+</div>
 
-<h3 style="color:#1a237e; margin-top:20px;">🎥 వీడియోలు (YouTube)</h3>
-<div id="videosList">లోడ్ అవుతోంది...</div>
+<!-- 1. వీడియోస్ విభాగం -->
+<div id="videoTab" class="tab-content">
+  <div id="videosList"></div>
+</div>
+
+<!-- 2. మ్యూజిక్ విభాగం -->
+<div id="musicTab" class="tab-content hidden">
+  <div id="musicList"></div>
+</div>
+
+<!-- 3. PDF ఫైల్స్ విభాగం -->
+<div id="pdfTab" class="tab-content hidden">
+  <div id="booksList"></div>
+</div>
 </div>
 </div>
 </div>
@@ -240,19 +256,23 @@ function renderDashboard(data) {
   }
 
   const booksDiv = document.getElementById("booksList");
-  const videosDiv = document.getElementById("videosList");
-  booksDiv.innerHTML = "";
-  videosDiv.innerHTML = "";
+const videosDiv = document.getElementById("videosList");
+const musicDiv = document.getElementById("musicList");
 
-  if (!data.content || data.content.length === 0) {
-    booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
-    videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
-    return;
-  }
+booksDiv.innerHTML = "";
+videosDiv.innerHTML = "";
+if (musicDiv) musicDiv.innerHTML = "";
 
-  let hasBooks = false;
-  let hasVideos = false;
+if (!data.content || data.content.length === 0) {
+  booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
+  videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
+  if (musicDiv) musicDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం మ్యూజిక్ ఫైల్స్ ఏవీ జోడించబడలేదు.</p>";
+  return;
+}
 
+let hasBooks = false;
+let hasVideos = false;
+let hasMusic = false;
   data.content.forEach(item => {
     const div = document.createElement("div");
     div.className = "content-item";
@@ -266,10 +286,15 @@ function renderDashboard(data) {
     div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
 
     const itemType = (item.type || "").toLowerCase().trim();
-    if (itemType === "pdf" || itemType === "book") {
+  if (itemType === "pdf" || itemType === "book") {
       booksDiv.appendChild(div);
       hasBooks = true;
-    } else if (itemType === "video" || itemType === "youtube") {
+    } else if (itemType === "music" || itemType === "audio") {
+      if (musicDiv) {
+        musicDiv.appendChild(div);
+        hasMusic = true;
+      }
+    } else {
       videosDiv.appendChild(div);
       hasVideos = true;
     }
@@ -277,8 +302,32 @@ function renderDashboard(data) {
 
   if (!hasBooks) booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
   if (!hasVideos) videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
+  if (!hasMusic && musicDiv) musicDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం మ్యూజిక్ ఫైల్స్ ఏవీ జోడించబడలేదు.</p>";
 }
+function openTab(tabId) {
+  document.getElementById("videoTab").classList.add("hidden");
+  document.getElementById("musicTab").classList.add("hidden");
+  document.getElementById("pdfTab").classList.add("hidden");
 
+  document.getElementById("btnVideo").style.background = "#e0e0e0";
+  document.getElementById("btnVideo").style.color = "#333";
+  document.getElementById("btnMusic").style.background = "#e0e0e0";
+  document.getElementById("btnMusic").style.color = "#333";
+  document.getElementById("btnPdf").style.background = "#e0e0e0";
+  document.getElementById("btnPdf").style.color = "#333";
+
+  document.getElementById(tabId).classList.remove("hidden");
+  if (tabId === "videoTab") {
+    document.getElementById("btnVideo").style.background = "var(--primary)";
+    document.getElementById("btnVideo").style.color = "#fff";
+  } else if (tabId === "musicTab") {
+    document.getElementById("btnMusic").style.background = "var(--primary)";
+    document.getElementById("btnMusic").style.color = "#fff";
+  } else if (tabId === "pdfTab") {
+    document.getElementById("btnPdf").style.background = "var(--primary)";
+    document.getElementById("btnPdf").style.color = "#fff";
+  }
+}
 async function submitPayment() {
   const utr = document.getElementById("utrInput").value.trim();
   if (!utr || utr.length < 6) {
