@@ -254,7 +254,7 @@ function renderDashboard(data) {
   if (document.getElementById("userMemberId") && data.memberId) {
   document.getElementById("userMemberId").innerText = data.memberId;
 }
-
+window.isUserSubscribed = data.isSubscribed;
   showDailyAffirmation();
 
   if (data.isSubscribed) {
@@ -906,7 +906,7 @@ function showDailyAffirmation() {
   const detailsBox = document.getElementById('affDetailsBox');
   const detailsEl = document.getElementById('affirmationDetails');
   if (detailsBox && detailsEl) {
-    if (affirmation && affirmation.details) {
+    if (affirmation && affirmation.details && window.isUserSubscribed) {
       detailsEl.innerHTML = affirmation.details;
       detailsBox.style.display = 'block';
     } else {
