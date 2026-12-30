@@ -273,34 +273,62 @@ if (!data.content || data.content.length === 0) {
 let hasBooks = false;
 let hasVideos = false;
 let hasMusic = false;
-  data.content.forEach(item => {
-    const div = document.createElement("div");
-    div.className = "content-item";
-    const badge = item.access === "Paid"
-      ? "<span class='badge badge-paid'>మెంబర్స్</span>"
-      : "<span class='badge badge-free'>ఉచితం</span>";
-    const btn = item.locked
-      ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ జ్ఞానాన్ని అన్‌లాక్ చేయండి.')\">లాక్ 🔒</button>"
-      : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
+const bookGroups = {}; // ఒకే కేటగిరీలో ఉన్న పుస్తకాలను గ్రూప్ చేయడానికి
 
-    div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
+data.content.forEach(item => {
+  const div = document.createElement("div");
+  div.className = "content-item";
+  const badge = item.access === "Paid"
+    ? "<span class='badge badge-paid'>మెంబర్స్</span>"
+    : "<span class='badge badge-free'>ఉచితం</span>";
+  const btn = item.locked
+    ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ జ్ఞానాన్ని అన్‌లాక్ చేయండి.')\">లాక్ 🔒</button>"
+    : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
 
-    const itemType = (item.type || "").toLowerCase().trim();
+  div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
+
+  const itemType = (item.type || "").toLowerCase().trim();
+  const cat = (item.category || "").trim();
+
   if (itemType === "pdf" || itemType === "book") {
-      booksDiv.appendChild(div);
-      hasBooks = true;
-    } else if (itemType === "music" || itemType === "audio") {
-      if (musicDiv) {
-        musicDiv.appendChild(div);
-        hasMusic = true;
-      }
+    // 'నా జీవిత గ్రంథం' కేటగిరీ ఉన్న ఫైల్స్ అన్నీ ఒకే ఫోల్డర్‌లోకి వేయడానికి
+    if (cat === "నా జీవిత గ్రంథం") {
+      if (!bookGroups[cat]) bookGroups[cat] = [];
+      bookGroups[cat].push(div);
     } else {
-      videosDiv.appendChild(div);
-      hasVideos = true;
+      booksDiv.appendChild(div);
     }
-  });
+    hasBooks = true;
+  } else if (itemType === "music" || itemType === "audio") {
+    if (musicDiv) {
+      musicDiv.appendChild(div);
+      hasMusic = true;
+    }
+  } else {
+    videosDiv.appendChild(div);
+    hasVideos = true;
+  }
+});
 
-  if (!hasBooks) booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
+// 'నా జీవిత గ్రంథం' ను ఒకే ఫోల్డర్ (Accordion) లాగా చూపించడానికి
+Object.keys(bookGroups).forEach(groupName => {
+  const details = document.createElement("details");
+  details.style.cssText = "border: 1px solid #d4af37; border-radius: 8px; padding: 10px; margin: 12px 0; background: #fffdf5;";
+
+  const summary = document.createElement("summary");
+  summary.style.cssText = "font-weight: bold; color: #1a237e; cursor: pointer; font-size: 1rem; padding: 4px 0;";
+  summary.innerText = "📖 " + groupName + " (" + bookGroups[groupName].length + " అధ్యాయాలు)";
+  details.appendChild(summary);
+
+  const innerList = document.createElement("div");
+  innerList.style.marginTop = "8px";
+  bookGroups[groupName].forEach(chapterDiv => innerList.appendChild(chapterDiv));
+  details.appendChild(innerList);
+
+  booksDiv.appendChild(details);
+});
+
+if (!hasBooks) booksDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం పుస్తకాలు ఏవీ జోడించబడలేదు.</p>";
   if (!hasVideos) videosDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం వీడియోలు ఏవీ జోడించబడలేదు.</p>";
   if (!hasMusic && musicDiv) musicDiv.innerHTML = "<p style='color:#777; text-align:center;'>ప్రస్తుతం మ్యూజిక్ ఫైల్స్ ఏవీ జోడించబడలేదు.</p>";
 }
