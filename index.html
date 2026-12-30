@@ -914,12 +914,7 @@ function showDailyAffirmation() {
     }
   }
 
-  const affirmation = dailyAffirmations[day] || dailyAffirmations[1];
-  const enEl = document.getElementById('englishAffirmation');
-  const teEl = document.getElementById('teluguAffirmation');
-
-  if (enEl) enEl.innerText = '"' + affirmation.en + '"';
-  if (teEl) teEl.innerText = affirmation.te;
+ 
 }
 </script>
 
