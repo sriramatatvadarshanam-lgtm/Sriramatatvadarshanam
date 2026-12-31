@@ -84,7 +84,8 @@ button:hover { background: #0d133d; }
 <input type="text" id="utrInput" placeholder="12 అంకెల UPI Transaction / UTR నంబర్">
 <button type="button" onclick="submitPayment()">పేమెంట్ వివరాలు పంపండి</button>
 </div>
-
+<!-- విషెస్ / ఇన్విటేషన్స్ బ్యానర్ -->
+<div id="announcementsContainer"></div>
 <!-- రోజువారీ అఫర్మేషన్ కార్డ్ -->
 <div class="card" style="text-align: center; border-top: 4px solid #d4af37; background: #fffdf5; padding: 18px; border-radius: 12px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
 <div id="todayDate" style="color: #1a237e; font-weight: bold; font-size: 16px; margin-bottom: 10px; border-bottom: 1px dashed #e0c97a; padding-bottom: 8px;"></div>
@@ -255,6 +256,23 @@ function renderDashboard(data) {
   document.getElementById("userMemberId").innerText = data.memberId;
 }
 window.isUserSubscribed = data.isSubscribed;
+  const annContainer = document.getElementById("announcementsContainer");
+  if (annContainer) {
+    annContainer.innerHTML = "";
+    if (data.announcements && data.announcements.length > 0) {
+      data.announcements.forEach(ann => {
+        const imgHtml = ann.imageLink
+          ? <img src="${ann.imageLink}" style="width:100%; border-radius:8px; margin-top:8px;">
+          : "";
+        annContainer.innerHTML += 
+          <div class="card" style="text-align:center; background:#fff8e1; border:2px solid var(--gold); margin-bottom:16px;">
+            <p style="margin:0; font-weight:bold; color:#1a237e; font-size:1rem;">${ann.message}</p>
+            ${imgHtml}
+          </div>;
+      });
+    }
+  }
+
   showDailyAffirmation();
 
   if (data.isSubscribed) {
@@ -295,7 +313,15 @@ data.content.forEach(item => {
     ? "<button type='button' style='width:auto; padding:6px 12px; background:#999;' onclick=\"alert('దయచేసి నెలవారీ సబ్‌స్క్రిప్షన్ తీసుకుని ఈ జ్ఞానాన్ని అన్‌లాక్ చేయండి.')\">లాక్ 🔒</button>"
     : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
 
-  div.innerHTML = "<div><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>";
+const pointsHtml = (!item.locked && item.points)
+    ? <details style="margin-top:8px; width:100%; text-align:left; background:#fffdf5; padding:8px; border-radius:6px; border:1px dashed #d4af37;">
+         <summary style="cursor:pointer; color:#1a237e; font-weight:bold; font-size:0.85rem;">📖 ముఖ్యమైన పాయింట్లు చదవండి</summary>
+         <div style="margin-top:6px; font-size:0.85rem; line-height:1.6; white-space:pre-line;">${item.points}</div>
+       </details>
+    : "";
+
+  div.style.flexWrap = "wrap";
+  div.innerHTML = "<div style='flex:1;'><div style='font-weight:bold;'>" + item.title + "</div><small style='color:#666;'>" + item.category + " • " + item.type + "</small> " + badge + "</div><div>" + btn + "</div>" + pointsHtml;
 
   const itemType = (item.type || "").toLowerCase().trim();
   const cat = (item.category || "").trim();
