@@ -256,20 +256,18 @@ function renderDashboard(data) {
   document.getElementById("userMemberId").innerText = data.memberId;
 }
 window.isUserSubscribed = data.isSubscribed;
-  const annContainer = document.getElementById("announcementsContainer");
+ const annContainer = document.getElementById("announcementsContainer");
   if (annContainer) {
     annContainer.innerHTML = "";
     if (data.announcements && data.announcements.length > 0) {
-      data.announcements.forEach(ann => {
+      data.announcements.forEach(function(ann) {
         const imgHtml = ann.imageLink
-          ? <img src="${ann.imageLink}" style="width:100%; border-radius:8px; margin-top:8px;">
+          ? "<img src='" + ann.imageLink + "' style='width:100%; border-radius:8px; margin-top:8px;'>"
           : "";
-        annContainer.innerHTML += 
-          <div class="card" style="text-align:center; background:#fff8e1; border:2px solid var(--gold); margin-bottom:16px;">
-            <p style="margin:0; font-weight:bold; color:#1a237e; font-size:1rem;">${ann.message}</p>
-            ${imgHtml}
-          </div>;
+        annContainer.innerHTML += "<div class='card' style='text-align:center; background:#fff8e1; border:2px solid var(--gold); margin-bottom:16px;'><p style='margin:0; font-weight:bold; color:#1a237e; font-size:1rem;'>" + ann.message + "</p>" + imgHtml + "</div>";
       });
+    }
+  }
     }
   }
 
@@ -314,10 +312,7 @@ data.content.forEach(item => {
     : "<a href='" + item.link + "' target='_blank' style='text-decoration:none;'><button type='button' style='width:auto; padding:6px 12px;'>తెరవండి ▶️</button></a>";
 
 const pointsHtml = (!item.locked && item.points)
-    ? <details style="margin-top:8px; width:100%; text-align:left; background:#fffdf5; padding:8px; border-radius:6px; border:1px dashed #d4af37;">
-         <summary style="cursor:pointer; color:#1a237e; font-weight:bold; font-size:0.85rem;">📖 ముఖ్యమైన పాయింట్లు చదవండి</summary>
-         <div style="margin-top:6px; font-size:0.85rem; line-height:1.6; white-space:pre-line;">${item.points}</div>
-       </details>
+    ? "<details style='margin-top:8px; width:100%; text-align:left; background:#fffdf5; padding:8px; border-radius:6px; border:1px dashed #d4af37;'><summary style='cursor:pointer; color:#1a237e; font-weight:bold; font-size:0.85rem;'>📖 ముఖ్యమైన పాయింట్లు చదవండి</summary><div style='margin-top:6px; font-size:0.85rem; line-height:1.6; white-space:pre-line;'>" + item.points + "</div></details>"
     : "";
 
   div.style.flexWrap = "wrap";
