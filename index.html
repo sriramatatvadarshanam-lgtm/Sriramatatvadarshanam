@@ -40,7 +40,20 @@ button:hover { background: #0d133d; }
 
 <div class="container">
 <div id="loader" class="loader">దయచేసి వేచి ఉండండి...</div>
-
+<div id="installContainer" style="display: none; text-align: center; margin: 15px 0;">
+  <button id="installBtn" style="
+    background-color: #d4af37; 
+    color: #0b193d; 
+    border: none; 
+    padding: 12px 24px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+    📲 యాప్‌ను ఫోన్‌లో ఇన్‌స్టాల్ చేసుకోండి
+  </button>
+</div>
 <!-- 1. లాగిన్ & రిజిస్ట్రేషన్ స్క్రీన్ -->
 <div id="authSection" class="card">
 <h3 id="authTitle" style="margin-top:0; color:var(--primary);">సాధకుల లాగిన్</h3>
@@ -936,6 +949,33 @@ function showDailyAffirmation() {
  
 }
 </script>
+<script>
+  let deferredPrompt;
+  const installContainer = document.getElementById('installContainer');
+  const installBtn = document.getElementById('installBtn');
 
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installContainer.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        console.log('యూజర్ యాప్‌ను ఇన్‌స్టాల్ చేసుకున్నారు');
+      }
+      deferredPrompt = null;
+      installContainer.style.display = 'none';
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installContainer.style.display = 'none';
+    deferredPrompt = null;
+  });
+</script>
 </body>
 </html>
